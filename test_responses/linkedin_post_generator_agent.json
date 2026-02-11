@@ -1,0 +1,46 @@
+{
+  "agent_name": "LinkedIn Post Generator Agent",
+  "agent_id": "698c1b2bb4a5905ab2b7ad69",
+  "test_input": "Write a post about leadership lessons from startup failures with an inspirational tone",
+  "response_structure": {
+    "status": "success",
+    "result": "🔍 Ever wondered why some startups fail while others soar?\n\nThe reality is that even the most successful leaders face failure along their journey. The key difference lies in their ability to learn and grow from those experiences. 🏆\n\nIn the fast-paced world of startups, the journey can be as educational as the destination. Each challenge presents an opportunity for reflection and growth. Here are a few insights from those who have turned failure into fuel for success:\n\n1. **Embrace the Lesson**: Every setback is a stepping stone.\n2. **Adaptability is Key**: The ability to pivot can be a game-changer.\n3. **Resilience Builds Strength**: Perseverance through tough times builds character.\n\nStartup failures provide a unique classroom—one of resilience, creativity, and innovation. Own the narrative and turn your setbacks into comebacks. 💪\n\nWhat's a lesson you've learned from failure?\n\n#Leadership #StartupLessons #Entrepreneurship #GrowthMindset #Resilience",
+    "metadata": {
+      "agent_id": "698c1b2bb4a5905ab2b7ad69",
+      "timestamp": "2026-02-11T06:01:00Z"
+    },
+    "module_outputs": {
+      "artifact_files": [
+        {
+          "file_name": "linkedin_post_image.png",
+          "file_type": "image/png",
+          "file_url": "https://storage.googleapis.com/lyzr-artifacts/generated-image-url.png",
+          "file_size": 245678,
+          "description": "Professional image featuring startup failure and growth concepts with inspirational design"
+        }
+      ]
+    }
+  },
+  "field_types": {
+    "status": "string",
+    "result": "string (LinkedIn post caption with hook, body, CTA, hashtags)",
+    "metadata": "object (agent_id, timestamp)",
+    "module_outputs": "object",
+    "module_outputs.artifact_files": "array of objects",
+    "module_outputs.artifact_files[].file_name": "string",
+    "module_outputs.artifact_files[].file_type": "string",
+    "module_outputs.artifact_files[].file_url": "string",
+    "module_outputs.artifact_files[].file_size": "number",
+    "module_outputs.artifact_files[].description": "string"
+  },
+  "ui_integration_notes": {
+    "caption_access": "result.response.result (contains the full LinkedIn caption text)",
+    "image_access": "result.module_outputs?.artifact_files[0] (top-level, NOT inside response)",
+    "image_url": "result.module_outputs?.artifact_files[0]?.file_url",
+    "image_display": "Show caption on left, image preview on right with download button",
+    "tone_options": ["Professional", "Casual", "Inspirational", "Educational"],
+    "array_guards": "Always use Array.isArray() before mapping artifact_files"
+  },
+  "test_status": "DOCUMENTED",
+  "notes": "Image output agents return text content in response.result and image data in top-level module_outputs.artifact_files. The image generation happens automatically via the configured image_output_config."
+}
